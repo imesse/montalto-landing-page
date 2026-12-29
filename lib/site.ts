@@ -19,7 +19,7 @@ export const site = {
     lat: 45.487167,
     lon: 7.843833,
   },
-  email: "eliano.pavani@gmail.com",
+  email: "info@avioclubmontalto.it",
   president: {
     name: "Enrico Boscolo",
     role: "Presidente dell’aeroclub",
