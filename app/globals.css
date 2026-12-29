@@ -1,0 +1,121 @@
+:root {
+  /* Colori presi dalle foto del campo */
+  --ink: #10222e;
+  --paper: #f2f6f8;
+  --lake: #0b3b47;
+  --orange: #d23c13;
+  --orange-bright: #f4511e;
+  --yellow: #f8d232;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --display: var(--font-display), "Arial Narrow", sans-serif;
+  --text: var(--font-text), "Verdana", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+  letter-spacing: -0.01em;
+}
+
+p {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.button-solid {
+  background: #fff;
+  color: var(--ink);
+}
+
+.button-solid:hover {
+  background: var(--yellow);
+}
+
+.button-line {
+  border-color: rgb(255 255 255 / 0.65);
+  color: #fff;
+}
+
+.button-line:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

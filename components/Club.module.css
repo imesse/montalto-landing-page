@@ -1,0 +1,38 @@
+.section {
+  display: grid;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding: var(--section) var(--gutter);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.intro p {
+  max-width: 26em;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+.row img {
+  width: 100%;
+}
+
+@media (min-width: 700px) {
+  .row {
+    flex-direction: row;
+  }
+
+  .row > div {
+    flex-basis: 0;
+  }
+}

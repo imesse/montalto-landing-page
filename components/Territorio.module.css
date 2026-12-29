@@ -1,0 +1,71 @@
+.section {
+  position: relative;
+  display: grid;
+  min-height: max(56.25vw, 46rem);
+  background: #81a8dc;
+  color: #fff;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 22% 100%;
+}
+
+/* Scurisce appena il cielo, dove sta il testo. */
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 35%;
+  background: linear-gradient(
+    rgb(13 52 104 / 0.72),
+    rgb(13 52 104 / 0.5) 60%,
+    transparent
+  );
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.5rem, 6vw, 6rem) var(--gutter);
+}
+
+.copy h2 {
+  max-width: 13em;
+}
+
+.text {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 1.75rem;
+}
+
+/* Su schermi stretti la foto sta in basso e il cielo prosegue sopra, dietro al testo. */
+@media (max-width: 999px) {
+  .photo {
+    top: auto;
+    height: 58%;
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+}
+
+/* Su schermi larghi il testo va a destra, nel cielo libero sopra la collina. */
+@media (min-width: 1000px) {
+  .copy {
+    display: grid;
+    grid-template-columns: 13fr 8fr;
+    align-items: start;
+    gap: 4rem;
+  }
+
+  .copy h2 {
+    font-size: clamp(3rem, 5.2vw, 6.5rem);
+  }
+
+  .text {
+    margin-top: 0.75rem;
+  }
+}

@@ -1,0 +1,170 @@
+.section {
+  background: var(--lake);
+  color: #fff;
+}
+
+.map {
+  overflow: hidden;
+}
+
+/* Stessa proporzione della foto: tracciato ed etichette restano agganciati al terreno. */
+.stage {
+  position: relative;
+  aspect-ratio: 1166 / 960;
+}
+
+.map img {
+  width: 100%;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map path {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.map .strip {
+  fill: rgb(248 210 50 / 0.22);
+  stroke-width: 1.5;
+}
+
+.map .axis {
+  stroke-dasharray: 1;
+}
+
+.number,
+.label,
+.river {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0 10px rgb(11 40 30 / 0.9),
+    0 0 3px rgb(11 40 30 / 0.7);
+}
+
+.number {
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  font-weight: 700;
+}
+
+.label {
+  font-size: clamp(0.8125rem, 1.3vw, 1.125rem);
+  font-weight: 700;
+}
+
+/* Come sulle carte: i nomi dei corsi d'acqua vanno in corsivo. */
+.river {
+  transform: translate(-50%, -50%) rotate(-46deg);
+  font-size: clamp(0.8125rem, 1.3vw, 1.125rem);
+  font-family: var(--font-italic), var(--text);
+  font-style: italic;
+}
+
+.copy {
+  padding: clamp(3rem, 6vw, 6rem) var(--gutter);
+}
+
+.data {
+  margin-top: 2rem;
+}
+
+.data > div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.data dt {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.data .big {
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.copyButton {
+  display: block;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--yellow);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.copyButton:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 1280px) {
+  .section {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .map {
+    position: relative;
+    container-type: size;
+    min-height: calc(60vw * 960 / 1166);
+  }
+
+  /* Riempie la colonna; se serve ritaglia da sinistra, mai la pista. */
+  .stage {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: max(100cqw, 100cqh * 1166 / 960);
+  }
+
+  .copy {
+    align-self: center;
+    padding-block: 2.5rem;
+    padding-left: clamp(2rem, 4vw, 4rem);
+  }
+
+  .copy h2 {
+    font-size: clamp(3rem, 5.2vw, 5rem);
+  }
+}
+
+/* La quota della pista si disegna da 14 a 32 mentre la foto entra in vista. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .map {
+      view-timeline: --campo;
+    }
+
+    .map .axis {
+      animation: draw linear both;
+      animation-timeline: --campo;
+      animation-range: entry 45% cover 50%;
+    }
+
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+  }
+}

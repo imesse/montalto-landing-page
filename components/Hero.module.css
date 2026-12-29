@@ -1,0 +1,139 @@
+.hero {
+  /* La foto misura 1600×1800: 640px di cielo esteso, cresta a circa il 43% dell'altezza. */
+  --scene: max(100cqw, 94cqh);
+  position: relative;
+  height: 100svh;
+  min-height: 38rem;
+  overflow: hidden;
+  container-type: size;
+  background: #184a80;
+  color: #fff;
+}
+
+.scene {
+  position: absolute;
+  left: 50%;
+  top: calc(45cqh - var(--scene) * 0.486);
+  width: var(--scene);
+  height: calc(var(--scene) * 1.125);
+  margin-left: calc(var(--scene) / -2);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ridge {
+  mask: url("../assets/images/hero-cresta-mask.webp") 0 0 / 100% 100% no-repeat;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--scene) * 0.64);
+  width: 100cqw;
+  margin-left: -50cqw;
+  color: var(--orange-bright);
+  font-size: 13.3cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rise {
+  display: block;
+}
+
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.9rem, 3vw, 2.5rem);
+  padding: 1.25rem var(--gutter);
+  font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+}
+
+.nav a {
+  padding: 0.65rem 0;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
+
+.intro {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  padding: 9rem var(--gutter) clamp(1.75rem, 4vw, 3.5rem);
+  background: linear-gradient(
+    to top,
+    rgb(16 34 46 / 0.88),
+    rgb(16 34 46 / 0.6) 45%,
+    transparent
+  );
+}
+
+.intro p {
+  max-width: 24em;
+  font-size: clamp(1.125rem, 1rem + 0.8vw, 1.625rem);
+  line-height: 1.45;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@container (max-aspect-ratio: 1/1) {
+  .title {
+    bottom: calc(var(--scene) * 0.66);
+    font-size: 27cqw;
+    line-height: 1.02;
+  }
+
+  .rise > span {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(75%);
+    }
+  }
+
+  /* Scorrendo, il nome torna a tramontare dietro le montagne. */
+  @supports (animation-timeline: scroll()) {
+    .title {
+      animation: set linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+
+    @keyframes set {
+      to {
+        transform: translateY(70%);
+      }
+    }
+  }
+}

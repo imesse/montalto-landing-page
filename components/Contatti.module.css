@@ -1,0 +1,59 @@
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(80vw, 58rem);
+  background: #d9b48f;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 34% 40%;
+}
+
+.copy {
+  position: relative;
+  padding: var(--section) var(--gutter) 0;
+}
+
+.copy > p {
+  margin-top: 1.25rem;
+  max-width: 26em;
+}
+
+.contacts {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  font-style: normal;
+}
+
+.contacts h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.625rem;
+}
+
+.contacts a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.contacts a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.sign {
+  position: relative;
+  padding: 1.5rem var(--gutter);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.9375rem;
+}
